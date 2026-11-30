@@ -14,15 +14,11 @@ keywords: "低粉變現, Threads 經營, 個人品牌, 有商品怎麼做自媒�
     <h1>不用先衝粉絲。先讓對的人知道，你能幫什麼。</h1>
 
     <p class="hero-lead">
-      常聽到人說，做自媒體要先衝粉絲。<br>
-      我覺得，要先有商品。服務、專業也算。
+      常聽到人說，做自媒體要先衝粉絲。我覺得，要先有商品。服務、專業也算。
     </p>
 
     <p class="hero-body">
-      商品先於內容，內容養信任，<br>
-      信任才會變成詢問。<br>
-      我是 <strong>K叔</strong>，還在上班。<br>
-      我幫你把這條路接起來。
+      商品先於內容，內容養信任，信任才會變成詢問。我是 <strong>K叔</strong>，還在上班。我幫你把這條路接起來。
     </p>
 
     <div class="btn-group hero-actions">
@@ -40,8 +36,7 @@ keywords: "低粉變現, Threads 經營, 個人品牌, 有商品怎麼做自媒�
     <h2>比較適合這樣的你</h2>
 
     <p>
-      已經有東西可以賣，<br>
-      但不想把生活全部拿去換曝光。
+      已經有東西可以賣，但不想把生活全部拿去換曝光。
     </p>
   </div>
 
@@ -93,8 +88,7 @@ keywords: "低粉變現, Threads 經營, 個人品牌, 有商品怎麼做自媒�
   <span class="section-kicker">常見卡點</span>
   <h2 class="pain-points-title">你不是不努力，是內容沒有通往下一步</h2>
   <p class="pain-points-desc">
-    流量可以讓人看到你，信任才會讓人留下來。<br>
-    我以前也這樣。
+    流量可以讓人看到你，信任才會讓人留下來。我以前也這樣。
   </p>
 
   <div class="pain-points-grid">
@@ -229,9 +223,9 @@ keywords: "低粉變現, Threads 經營, 個人品牌, 有商品怎麼做自媒�
   <h2>關於 K叔｜不想上班的貓</h2>
   <img src="/assets/images/me.jpeg" alt="K叔｜不想上班的貓 大頭照" class="about-img">
 
-  <p>嗨，我是 <strong>K叔</strong>，還在上班。<br>Threads 發了很多篇，也踩了很多坑。</p>
+  <p>嗨，我是 <strong>K叔</strong>，還在上班。Threads 發了很多篇，也踩了很多坑。</p>
   <p>現在專心幫有商品、服務或專業的人，把 Threads 內容接到信任和詢問。</p>
-  <p>我不教爆紅，也不保證你會賺多少。<br>我只幫你看清楚：內容到詢問，斷在哪裡。</p>
+  <p>我不教爆紅，也不保證你會賺多少。我只幫你看清楚：內容到詢問，斷在哪裡。</p>
 
   <ul>
     <li>💡 <strong>定位與內容主線：</strong> 讓對的人快速理解你能提供什麼價值。</li>
