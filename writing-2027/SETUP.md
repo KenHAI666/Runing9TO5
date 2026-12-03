@@ -11,7 +11,7 @@
 
 建議建立 n8n 新 workflow，另建寫作課試上課的 Kit 標籤與專屬九封信寄送：
 1. Webhook Trigger：POST，專用 path 例如 `writing-2027-free-trial`。
-2. 校驗 `email`、`consent===true`、`interested_in==='2027_copywriting_course'`、`lead_source==='writing_2027_free_trial_page'`，限制輸入長度／頻率，去重；公開來源只允許 `https://runing9to5.com`（含 CORS 預檢）。
+2. 校驗 `name`（去除前後空白後不可為空，最多 80 字，可填暱稱）、`email`、`consent===true`、`interested_in==='2027_copywriting_course'`、`lead_source==='writing_2027_free_trial_page'`，限制輸入長度／頻率，去重；公開來源只允許 `https://runing9to5.com`（含 CORS 預檢）。
 3. 用 n8n 伺服器端的 Kit 憑證建立或更新訂閱者，套專用標籤 `writing2027-free-trial`，讓首次符合資格的訂閱者進入 DAY0～DAY8 九封寫作課體驗信。既有電子報讀者也只新增寫作課標籤，不進舊免費資源或一對一諮詢序列。已進入或完成體驗的人需去重，避免重新寄 DAY0。
 4. 只有在 Kit 接受新訂閱／標籤寫入成功後，Respond to Webhook 才回 HTTP 200 JSON `{"success":true}`；否則回錯誤或 `{"success":false}`。如果需要雙重訂閱確認，要另外確認 Kit 實際訂閱狀態。
 5. 將公開 Webhook URL 填入本頁底部 `const PRELAUNCH_WEBHOOK_URL='';`。不可把 Kit API 密鑰或 n8n API 密鑰放進網頁。
@@ -44,7 +44,7 @@
 - [ ] 在前端設定正式 Webhook URL，CORS 正常
 - [ ] 測試新 Email 寄入後可在 Kit 找到帶有預售標籤的聯絡人
 - [ ] 測試既有訂閱者加入標籤後不會被重複送舊序列信
-- [ ] 測試重複提交／無效 Email／取消勾選／後端回應錯誤
+- [ ] 測試重複提交／姓名或暱稱留空或僅有空白／無效 Email／取消勾選／後端回應錯誤
 - [ ] 測試 DAY0～DAY8 的正確順序與七天實作節奏；DAY8 未開賣不顯示付款連結，開賣後才使用 Portaly 正式付款頁
 - [ ] 由完成 Kit 確認的人數計算有效名單；GA4 的 `writing_trial_signup` 只在後端明確確認成功後觸發
 - [ ] 確認隱私政策與 Email 退訂流程
