@@ -88,28 +88,48 @@ section{scroll-margin-top:24px}.block{padding:90px 0}.kicker{font-size:12px;lett
 // 啟用前請填寫「7 天 Threads 免費試上課」專用 n8n webhook 公開 URL；禁止直接使用舊 /webhook/subscribe。
 // Kit 或 n8n 的 API key 不可放在此公開頁面。
 const PRELAUNCH_WEBHOOK_URL='';
+/* 本機限定：測試用網址由審稿人傳入，只允許 n8n 的一次性 webhook-test，不能開啟官網報名。 */
+function localTestWebhook(){
+ if(location.origin!=='http://127.0.0.1:8787')return '';
+ try{
+  const value=new URLSearchParams(location.search).get('preview_webhook');
+  if(!value)return '';
+  const url=new URL(value);
+  const validPath=/^\/webhook-test\/[0-9a-f-]{36}\/writing-2027-preview-intake$/.test(url.pathname);
+  return url.origin.toLowerCase()==='https://kenhai-n8n.hf.space'&&validPath&&!url.username&&!url.password&&!url.search&&!url.hash?url.href:'';
+ }catch{return '';}
+}
+const TEST_WEBHOOK_URL=localTestWebhook();
+const intakeUrl=TEST_WEBHOOK_URL||PRELAUNCH_WEBHOOK_URL;
 const form=document.getElementById('presale-form'),fields=document.getElementById('signup-fields'),button=document.getElementById('submit'),result=document.getElementById('result'),pageStart=Date.now();
 const activeButtonLabel='免費領取 7 天寫作體驗課';
 const clean=(s,n)=>String(s||'').trim().slice(0,n);
 const show=(s,ok)=>{result.className='status show '+(ok?'good':'fail');result.textContent=s;};
 form.addEventListener('submit',async function(e){
- e.preventDefault();if(fields.disabled||button.disabled||!PRELAUNCH_WEBHOOK_URL||!form.reportValidity())return;
+ e.preventDefault();if(fields.disabled||button.disabled||!intakeUrl||!form.reportValidity())return;
  if(form.elements.website.value)return;
  if(Date.now()-pageStart<1500){show('請稍後再試。',false);return;}
  const email=clean(form.elements.email.value,254);
+ if(TEST_WEBHOOK_URL&&!/^writing-e2e-[a-z0-9-]{1,45}@example\.com$/i.test(email)){show('隔離測試僅接受指定的 example.com 假信箱。',false);return;}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){show('請輸入有效的 Email。',false);return;}
  const qs=new URLSearchParams(location.search),utm={};
  for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'])if(qs.has(k))utm[k]=clean(qs.get(k),100);
  const payload={email,name:clean(form.elements.name.value,80),writing_blocker:clean(form.elements.writing_blocker.value,32),lead_source:'writing_2027_free_trial_page',interested_in:'2027_copywriting_course',consent:true,consent_text_version:'2026-12-02-free-trial-v2',submitted_at:new Date().toISOString(),landing_page:location.origin+location.pathname,utm};
+ if(TEST_WEBHOOK_URL)payload.test_mode='writing2027-sheet-v1';
  button.disabled=true;button.textContent='正在提交…';result.className='status';
  try{
-  const response=await fetch(PRELAUNCH_WEBHOOK_URL,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const response=await fetch(intakeUrl,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   if(!response.ok)throw new Error('HTTP '+response.status);
-  const body=await response.json();if(body.success!==true)throw new Error('Not confirmed');
-  show('已收到你的免費體驗課報名！若收到訂閱確認信，請記得完成確認。',true);form.reset();button.textContent='已送出報名';
+  const body=await response.json();if(body.success!==true||(TEST_WEBHOOK_URL&&(body.testOnly!==true||!['created','duplicate'].includes(body.result))))throw new Error('Not confirmed');
+  show(TEST_WEBHOOK_URL?'測試名單已確認，不會寄信。':'已收到你的免費體驗課報名！若收到訂閱確認信，請記得完成確認。',true);form.reset();button.textContent='已送出報名';
   if(typeof window.gtag==='function')gtag('event','writing_trial_signup',{event_category:'lead',event_label:'2027-writing-trial'});
  }catch(err){show('目前無法確認登記是否成功，請不要快速重複送出。可以稍後再試，或寄信至 hi@runing9to5.com。',false);button.disabled=false;button.textContent=activeButtonLabel;}
 });
+if(TEST_WEBHOOK_URL){
+ document.getElementById('preview-notice').textContent='僅供本機串接測試：只收指定假資料，不會寄信。';
+ button.textContent='送出測試資料';
+ fields.disabled=false;
+}
 if(PRELAUNCH_WEBHOOK_URL){
  document.getElementById('preview-notice').hidden=true;
  document.getElementById('hero-preview').hidden=true;
