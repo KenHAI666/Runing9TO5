@@ -4,7 +4,7 @@
 - 本檔位於 `writing-2027/index.html`，GitHub Pages 合併部署後預定為 `https://runing9to5.com/writing-2027/`。
 - **目前只有前端草稿已更新；名單接收與九封信的實際寄送尚未設定，不能把這個網址當成已啟用的免費課程報名頁公開。**
 - 接收端未設定時，首屏標示「審稿預覽｜報名尚未開放」，報名欄位和送出按鈕皆停用，不收集 Email、不送出表單，也不載入報名頁的 GA4。設定正式端點且 JavaScript 成功初始化後，才開啟表單和 GA4。
-- 此頁提供「7 天 Threads 免費試上課」的 Email 報名，不收費。DAY0 準備、DAY1～7 寫作與復盤、DAY8 正課邀請，合計九封信。基本完成 E01／E04／E06 三篇，E01～E10 十篇為完整挑戰。正式 12 課商品仍未開賣；付款入口要在 Portaly 正式設定及測通後才提供。
+- 此頁提供「7 天 Threads 免費試上課」的 Email 報名，不收費。DAY0 準備、DAY1～7 寫作與復盤、DAY8 正課邀請，合計九封信。基本完成 E01／E04／E06 三篇，E01～E10 十篇為完整挑戰。基本路線 DAY5 優化知識文結構、DAY6 檢查服務入口、DAY7 驗收與診斷；DAY3 體驗 AI 改稿與人工取捨。正課規劃為 12 堂影片＋講義、30 天實操手冊、50 題精選文案主題，仍待交付確認。正式 12 課商品仍未開賣；付款入口要在 Portaly 正式設定及測通後才提供。
 
 ## 必做：為課程另建名單接收端
 現有官網 `free.html` 的 `/webhook/subscribe` 是舊免費資源收件流程，**不可直接用在這個寫作課免費體驗頁**，更不能混用一對一諮詢序列信。
@@ -39,6 +39,11 @@
 ```
 `writing_blocker` 選項：`topic`、`structure`、`ai_voice`、`improve` 或空字串。
 
+## 隔離測試與 Google Sheets
+- 現有前端支援本機 webhook-test 與指定 writing-e2e-*@example.com 假信箱，測試 payload 帶 test_mode=writing2027-sheet-v1；測試流程必須與正式寄送隔離，回應 testOnly=true 且 result=created 或 duplicate，不能觸發 Kit 寄送。
+- 正式流程須確認 Google Sheets 名單寫入、Email 正規化去重及寄送狀態紀錄；未核實工作表與 webhook 前不得填入正式端點。
+- 驗證 DAY0 即時／其餘每日一封、九封各自只寄一次、退訂後停止、DAY8 依開賣狀態選唯一版本。
+
 ## 上線前驗收
 - [ ] 完成專屬 n8n workflow、Kit 寫作課免費體驗標籤、DAY0～DAY8 寄信與確認信
 - [ ] 在前端設定正式 Webhook URL，CORS 正常
@@ -54,4 +59,4 @@
 ## 電子報正式連結（僅部署且測試通過後使用）
 `https://runing9to5.com/writing-2027/?utm_source=newsletter&utm_medium=email&utm_campaign=2027_writing_presale`
 
-這個專案是「免費試上課報名頁」前端，並非完整寄信／付款／交付系統。正式付費流程另由 Portaly 付款、Google Sheets 記錄、人工 Notion 訪客邀請處理；本頁不實作金流或會員權限。正課已改為 12 課，一個商品搭配 12 課自主學習與 30 天實作路線。
+這個專案是「免費試上課報名頁」前端，並非完整寄信／付款／交付系統。正式付費流程另由 Portaly 付款、Google Sheets 記錄、購買通知提供 Notion 學員入口及 YouTube 不公開影片；本頁不實作金流或會員權限。正課已改為 12 課，一個商品搭配 12 課自主學習與 30 天實作路線。
