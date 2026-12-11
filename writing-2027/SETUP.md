@@ -1,56 +1,44 @@
-# 2027 文案課預售名單網站｜部署與收件設定
+# 2027 Threads 寫作課｜免費試上報名與九封信
 
-## 網址與狀態
-- 本檔位於 `writing-2027/index.html`，GitHub Pages 合併部署後預定為 `https://runing9to5.com/writing-2027/`。
-- **目前只有前端網站已完成；名單接收端尚未設定，不能把這個網址當成已啟用的登記頁公開。**
-- 前端在接收端未設定時會明確顯示「沒有儲存資料」，不會顯示假的提交成功。
-- 這是「預售優先通知／興趣登記」，並非開放購買、收取訂金或承諾開課時程。
+本頁是寫作課的免費試上入口，不收款，不開放 Portaly 付款。
+公開預定網址：https://runing9to5.com/writing-2027/ 。
 
-## 必做：為課程另建名單接收端
-現有官網 `free.html` 使用 `https://kenhai-n8n.hf.space/webhook/subscribe`，那是舊免費資源收件流程，**不可直接用在這個預售頁**。
+## 系統分工（2026-12-11 定案：n8n＋Resend，不用 Kit）
+- 收單：n8n workflow「寫作課試上｜A 收單」，正式 endpoint `https://kenhai-n8n.hf.space/webhook/writing-2027-free-trial`。
+- 名單：品牌私有 Google Sheet「2027 Threads 寫作課｜免費試上課報名與寄信名單」› 試上課名單。
+- 寄送：n8n workflow「寫作課試上｜B 排程寄送」用 Resend API 寄 DAY0–DAY8；信件內容與核准狀態放同一張表的「信件內容」分頁。
+- 退訂：n8n workflow「寫作課試上｜C 退訂」，信末一鍵退訂連結，或來信 hi@runing9to5.com 由人工標記。
+- 不使用 Kit 標籤或 Kit 序列，也不使用 Apps Script 收單。舊 `free.html` 的 `/webhook/subscribe`、舊 7 天歡迎信與一對一諮詢序列保持不變，不可拿來收這頁的報名。
 
-建議建立 n8n 新 workflow：
-1. Webhook Trigger：POST，專用 path 例如 `writing-2027-prelaunch`。
-2. 校驗 `email`、`consent===true`、`interested_in==='2027_copywriting_course'`，限制輸入長度／頻率，去重；公開來源只允許 `https://runing9to5.com`（含 CORS 預檢）。
-3. 用 n8n 伺服器端的 Kit 憑證建立或更新訂閱者，套專用標籤 `writing2027-prelaunch-interest`。既有電子報讀者只新增課程意願標籤，不進舊免費資源序列。
-4. 只有在 Kit 接受新訂閱／標籤寫入成功後，Respond to Webhook 才回 HTTP 200 JSON `{"success":true}`；否則回錯誤或 `{"success":false}`。如果需要雙重訂閱確認，要另外確認 Kit 實際訂閱狀態。
-5. 將公開 Webhook URL 填入本頁底部 `const PRELAUNCH_WEBHOOK_URL='';`。不可把 Kit API 密鑰或 n8n API 密鑰放進網頁。
-6. 確認個資使用目的已寫進 `/privacy/`，並安排退訂與刪除資料的處理方式。
+## 啟用條件
+- 保留 `PRELAUNCH_WEBHOOK_URL=''` 及草稿 PR，直到收單、寄送、退訂三個 workflow 完成驗收。空值時表單停用，不顯示假的報名成功。
+- 試上課 Google Sheet、n8n 的 Google 憑證與 Resend 寄件網域使用品牌帳號。Resend API key 只存在 n8n 憑證裡。
+- 寄件人（From）：`【待老闆決定】`；回信（Reply-To）：`【待老闆決定】`。寄件網域需先在 Resend 完成 SPF／DKIM 驗證。
+- 姓名或暱稱、Email、九封信寄送同意必填；寫作困難選填。本版只同意九封信（含 DAY8 正課介紹），不自動加入一般電子報或後續行銷。資料表與憑證不得公開。
+- 開放前，`/privacy/` 需補上這份表單的用途、收集欄位、保存位置（Google Sheets）、寄送服務（n8n、Resend）、退訂與刪除資料的聯絡方式。
 
-## 資料格式
-表單會 POST JSON：
-```json
-{
-  "email": "reader@example.com",
-  "name": "暱稱",
-  "writing_blocker": "topic",
-  "lead_source": "writing_2027_presale_page",
-  "interested_in": "2027_copywriting_course",
-  "consent": true,
-  "consent_text_version": "2026-11-21-v1",
-  "submitted_at": "2026-11-21T09:00:00Z",
-  "landing_page": "https://runing9to5.com/writing-2027/",
-  "utm": {
-    "utm_source": "newsletter",
-    "utm_medium": "email",
-    "utm_campaign": "2027_writing_presale"
-  }
-}
-```
-`writing_blocker` 選項：`topic`、`structure`、`ai_voice`、`improve` 或空字串。
+## 收件契約（A 收單）
+- 公開 endpoint 專屬本課。POST JSON；`allowedOrigins` 只填 `https://runing9to5.com`，實測瀏覽器 CORS 預檢與失敗狀態。來源檢查不是驗證身分；另加伺服器端防濫用控制（蜜罐欄位有值即拒收、單次 payload 上限 4000 字元、同一 Email 只回 duplicate 不重寫），不能只依賴瀏覽器蜜罐。
+- 校驗 `name`（必填、1–80 字）、`email`（必填、去空白轉小寫、最多 254 字）、`writing_blocker`（topic/structure/ai_voice/improve 或空）、`consent === true`、`consent_text_version === '2026-12-11-free-trial-v3'`、`lead_source === 'writing_2027_free_trial_page'`、`interested_in === '2027_copywriting_course'`。任一不符回 HTTP 400、不寫表。以 n8n 伺服器時間（台灣時間）寫入報名時間與同意紀錄。只存名單表需要的欄位，姓名視為純文字。
+- 同信箱查重：新 Email 新增一列，寄送狀態「寄送中」、下次預計寄送時間＝報名時間；已存在就不新增、不改任何欄位（不重跑 DAY0、不覆蓋退訂）。頁面送出時會鎖住按鈕；但 n8n 先讀表再新增不是一次完成，同一人幾秒內從兩個裝置送出仍可能多一列，上線初期每天核對名單有無重複 Email。
+- 回應：只有寫入成功或查到同信箱時，回 `{"success":true,"result":"created"}` 或 `{"success":true,"result":"duplicate"}`；其餘（含蜜罐、驗證失敗、寫表失敗）fail closed，不誤報成功。正式回應不得含 `testOnly` 或個資。
+- 測試用隔離 workflow「寫作課試上｜A0 預覽測試收單」：path `<uuid>/writing-2027-preview-intake`，只在 n8n 測試模式（`/webhook-test/…`）監聽，`allowedOrigins` 為 `http://127.0.0.1:8787`，只收 `writing-e2e-*@example.com`，回 `{"success":true,"testOnly":true,"result":"created"}`，不寫正式名單、不寄信。
+- 禁止把任何 API key、n8n 憑證、品牌名單網址或課程付費內容放進此公開 repo。
+
+## 寄送與退訂（B、C）
+- DAY0 在登記後 10 分鐘內寄出；DAY1–DAY8 每天一封，台灣 09:00。只寄「信件內容」分頁核准＝V 的那一封，未核准就停在那封、不跳過。
+- Resend 回成功才回寫封次與時間；每封帶 Idempotency-Key，回覆不明時標記待人工核對而非自動重寄。
+- 寄送狀態為 已退訂／退信／暫停／撤回同意／已完成／未確認 任一個就停寄。DAY8 寄完標「已完成」。
+- DAY0–DAY8 合計九封；DAY1 E01、DAY3 E04、DAY4 E06 是基本三篇，可只存草稿；十篇選做。DAY8 此版只介紹課程、不收款，未開賣與開賣兩版只放一版。
+- 每封信末附一鍵退訂連結（C 退訂）與 hi@runing9to5.com 聯絡方式。
 
 ## 上線前驗收
-- [ ] 完成專屬 n8n workflow 和 Kit 標籤／確認信
-- [ ] 在前端設定正式 Webhook URL，CORS 正常
-- [ ] 測試新 Email 寄入後可在 Kit 找到帶有預售標籤的聯絡人
-- [ ] 測試既有訂閱者加入標籤後不會被重複送舊序列信
-- [ ] 測試重複提交／無效 Email／取消勾選／後端回應錯誤
-- [ ] 由完成 Kit 確認的人數計算有效名單；GA4 的 `presale_lead_submit` 只在後端明確確認成功後觸發
-- [ ] 確認隱私政策與 Email 退訂流程
-- [ ] 確認 GitHub Pages 實際網址可開啟、手機畫面正常
-- [ ] 核對後再將 `robots` 從 `noindex,nofollow` 改成 `index,follow`（如需搜尋收錄）
-
-## 電子報正式連結（僅部署且測試通過後使用）
-`https://runing9to5.com/writing-2027/?utm_source=newsletter&utm_medium=email&utm_campaign=2027_writing_presale`
-
-這個專案只建立「預售有興趣的名單」，不代替 Claude 要編寫的課程、四堂正課收費、免費 7 天 10 篇自動寄送。
+- [ ] A、B、C 匯入 n8n，換上品牌 Google 與 Resend 憑證，設 `W2027_UNSUB_SECRET`
+- [ ] 名單表新增「信件內容」分頁並放入核准過的九封信
+- [ ] Resend 寄件網域驗證通過，From／Reply-To 已填
+- [ ] `/privacy/` 已補上本表單的說明
+- [ ] A0 本機預覽測試：新信箱 created、同信箱 duplicate、非 example.com 信箱被擋
+- [ ] B 先以 DRY_RUN 跑一輪，再用品牌測試信箱實收 DAY0、From／Reply-To 可回覆、次日 09:00、重送不重複
+- [ ] 退訂連結點下後狀態變「已退訂」且不再寄；重複報名不會重寄 DAY0
+- [ ] 手機頁送出 → 品牌 Sheet 實際寫入一筆；重複提交／無效 Email／未勾同意／後端錯誤都不顯示成功
+- [ ] 通過上述條件後才填入正式端點並合併，以官網公開網址確認實際結果；`noindex` 是否改為 `index` 另外決定
