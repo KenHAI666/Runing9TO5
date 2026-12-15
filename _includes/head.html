@@ -60,8 +60,13 @@
   <title>{{ seo_title | escape }}</title>
   <meta name="description" content="{{ seo_description | escape }}">
   <meta name="keywords" content="{{ seo_keywords | escape }}">
+  {% if page.robots %}
+  <meta name="robots" content="{{ page.robots }}">
+  <meta name="googlebot" content="{{ page.robots }}">
+  {% else %}
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
+  {% endif %}
   <link rel="canonical" href="{{ canonical_url }}">
 
   <meta property="og:locale" content="zh_TW">

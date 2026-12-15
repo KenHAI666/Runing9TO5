@@ -1,3 +1,9 @@
+---
+title: "2027 文案課預售名單網站｜部署與收件設定"
+robots: noindex, nofollow
+sitemap: false
+---
+
 # 2027 文案課預售名單網站｜部署與收件設定
 
 ## 網址與狀態

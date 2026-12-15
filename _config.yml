@@ -68,6 +68,7 @@ exclude:
   - README.html
   - templates/
   - scripts/
+  - docs/
   - vendor/
   - Gemfile
   - Gemfile.lock
@@ -80,4 +81,6 @@ sitemap:
   exclude:
     - "/assets/"
     - "/drafts/"
+    - "/writing-2027/SETUP.html"
+    - "/writing-2027/"
   include_posts: true
