@@ -53,8 +53,8 @@ keywords: K叔, 不想上班的貓, 關於, Threads 經營, 內容變現, 帳號
 <div class="card-section" style="background:#e8f6ff;">
   <h2>從哪裡開始</h2>
   <ul style="list-style:none; padding:0; line-height:2;">
-    <li>📄 <a href="/free">免費 PDF＋歡迎信＋8 天內容診斷信</a></li>
-    <li>🩺 <a href="https://forms.gle/LoXoZyVWFJPZRnDt5" target="_blank" rel="noopener noreferrer">1 對 1 帳號健檢＆變現諮詢｜NT$1,000／60 分鐘</a></li>
+    <li>📄 <a href="/free">免費 PDF＋歡迎信＋8 天內容經營序列信</a></li>
+    <li>🩺 <a href="/contact">1 對 1 內容診斷與變現諮詢｜NT$1,000／60 分鐘</a></li>
   </ul>
   <p>你現在最卡的是什麼？歡迎到 <a href="{{ site.social.threads }}" target="_blank" rel="noopener noreferrer">Threads @runing_9to5</a> 跟我說。</p>
 </div>

@@ -1,19 +1,20 @@
 ---
 layout: default
 title: "K叔｜Threads 經營、文案寫作與內容變現"
-description: "給已有商品、服務或專業的個人品牌。從客戶常問的問題開始寫 Threads，讓讀者看懂你的服務。免費領取 PDF 與 8 天內容診斷信，或了解 1 對 1 諮詢。"
+description: "給已有商品、服務或專業的個人品牌。從客戶常問的問題開始寫 Threads，讓讀者看懂你的服務。預約 1 對 1 內容診斷，或免費領取 PDF 與 8 天內容經營序列信。"
 ---
 
 <section class="card-section section-hero" id="hero">
   <div class="hero-shell">
     <div class="hero-copy">
       <span class="hero-eyebrow">K叔｜低粉 × 高信任 × 低摩擦</span>
-      <h1>用 Threads，讓需要你服務的人主動詢問</h1>
+      <h1><span>用 Threads 建立信任</span><span>讓客戶主動詢問</span></h1>
       <p class="hero-lead">已經有商品或服務，發了很多文，卻很少有人問「怎麼跟你合作」？</p>
-      <p class="hero-body">我是 K叔。從你最近一篇貼文開始，一起看讀者在哪一步停下來。先領一份免費 PDF，接著收到歡迎信與 8 天內容診斷信。</p>
+      <p class="hero-body">我是 K叔。1 對 1 諮詢時，我會和你一起看貼文、個人簡介和服務頁，找出讀者在哪一步停下來。</p>
+      <p class="diagnosis-price">線上諮詢 · 60 分鐘 · NT$1,000</p>
       <div class="btn-group hero-actions">
-        {% include primary-cta.html class="btn-external" event_label="Homepage_Hero_CTA" text="免費做內容診斷" %}
-        <a href="/contact">了解 1 對 1 諮詢</a>
+        <a href="/contact" class="btn-external">預約 1 對 1 內容診斷</a>
+        <a href="/free" data-resource-source="Homepage_Hero_CTA">免費領取 PDF＋8 天序列信</a>
       </div>
     </div>
     <aside class="hero-panel" id="fit">
@@ -41,7 +42,7 @@ description: "給已有商品、服務或專業的個人品牌。從客戶常問
 <section class="card-section section-about" id="free-resource">
   <h2>想一起看你的帳號？</h2>
   <p>我一邊上班，一邊經營 Threads。做諮詢時，我會從你想賣的服務往回看，找出貼文、主頁和預約流程裡最值得先改的一處。</p>
-  <p><a href="/about">認識 K叔</a>　<a href="/contact">1 對 1 諮詢｜NT$1,000／60 分鐘</a></p>
+  <p><a href="/about">認識 K叔</a>　<a href="/contact">1 對 1 內容診斷｜NT$1,000／60 分鐘</a></p>
   <p>2027 寫作課還在籌備中。想先練習，可以從<a href="/writing/">客戶提問改寫練習</a>開始。</p>
 </section>
 

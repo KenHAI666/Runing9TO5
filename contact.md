@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 1 對 1 帳號健檢＆變現諮詢｜NT$1,000／60 分鐘｜K叔
-description: K叔1 對 1 帳號健檢＆變現諮詢，NT$1,000／60 分鐘。一起看你的定位、Threads 貼文、主頁到成交的路徑，找出最卡的那一點。
+title: 1 對 1 內容診斷與變現諮詢｜NT$1,000／60 分鐘｜K叔
+description: K叔的 1 對 1 內容診斷與變現諮詢，NT$1,000／60 分鐘。一起看你的定位、Threads 貼文、主頁到成交的路徑，找出最卡的那一點。
 keywords: 帳號健檢, 變現諮詢, Threads 諮詢, K叔諮詢, 內容變現系統, 個人品牌, 自媒體策略
 redirect_from:
   - /contact/
@@ -9,7 +9,7 @@ redirect_from:
 
 <!-- Hero -->
 <section class="card-section section-hero" style="text-align:center; padding:4rem 2.5rem;">
-  <p style="font-size:0.78rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); margin-bottom:1rem;">1 對 1 帳號健檢＆變現諮詢｜NT$1,000／60 分鐘</p>
+  <p style="font-size:0.78rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); margin-bottom:1rem;">1 對 1 內容診斷與變現諮詢｜NT$1,000／60 分鐘</p>
   <h1 style="font-size:clamp(1.5rem, 3vw, 2.2rem); line-height:1.45; max-width:620px; margin:0 auto 1.25rem;">
     Threads 有互動，卻沒人來問？<br>先找出卡在哪一段
   </h1>
@@ -88,7 +88,7 @@ redirect_from:
 <!-- 申請入口 -->
 <section id="contact-form" class="card-section" style="max-width:720px; text-align:center;">
   <p style="font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:1rem;">申請諮詢</p>
-  <h2 style="margin-bottom:0.5rem;">1 對 1 帳號健檢＆變現諮詢｜NT$1,000／60 分鐘</h2>
+  <h2 style="margin-bottom:0.5rem;">1 對 1 內容診斷與變現諮詢｜NT$1,000／60 分鐘</h2>
   <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1.75rem;">
     流程：填表預約 → 確認時間 → 線上 60 分鐘 → 會後重點整理
   </p>
@@ -124,24 +124,3 @@ redirect_from:
     </a>
   </div>
 </section>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "K叔｜1 對 1 帳號健檢＆變現諮詢",
-  "description": "60 分鐘一起看定位、貼文、主頁到成交的路徑，找出你的 Threads 內容變現卡點。",
-  "serviceType": "Consulting",
-  "provider": {
-    "@type": "Person",
-    "name": "K叔｜不想上班的貓"
-  },
-  "offers": {
-    "@type": "Offer",
-    "priceCurrency": "TWD",
-    "price": "1000",
-    "availability": "https://schema.org/InStock",
-    "url": "https://forms.gle/LoXoZyVWFJPZRnDt5"
-  }
-}
-</script>
