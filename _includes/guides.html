@@ -1,0 +1,5 @@
+<nav class="hero-fit-list" aria-label="主題導讀">
+  {% for guide in site.data.guides %}
+    <a class="hero-fit-item" href="{{ guide.url | relative_url }}"><strong>{{ guide.title }}</strong><br>{{ guide.question }}</a>
+  {% endfor %}
+</nav>

@@ -1,5 +1,7 @@
 ---
 layout: null
+sitemap: false
+presale_webhook: ""
 permalink: /writing-2027/
 ---
 <!doctype html>
@@ -7,13 +9,13 @@ permalink: /writing-2027/
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1b2d4b"><meta name="robots" content="noindex,nofollow">
-<title>2027 Threads 文案與 AI 寫作｜預售優先通知｜K叔</title>
-<meta name="description" content="K叔正在準備四堂 Threads 文案與 AI 寫作課。先留下 Email，優先收到免費 7 天 10 篇體驗、課程進度與預售通知。此階段不收費。">
+<title>2027 Threads 文案與 AI 寫作｜{% if page.presale_webhook != blank %}預售通知{% else %}課程籌備中{% endif %}｜K叔</title>
+<meta name="description" content="2027 Threads 文案與 AI 寫作課籌備中，{% if page.presale_webhook != blank %}可免費登記預售通知。{% else %}尚未開放登記。先試試從客戶提問開始的寫作練習。{% endif %}">
 <link rel="canonical" href="https://runing9to5.com/writing-2027/">
 <link rel="icon" href="/assets/images/favicon.png">
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_TW">
 <meta property="og:title" content="不是寫不出來，是還沒找到自己的寫法｜K叔 2027 文案課">
-<meta property="og:description" content="四堂文案與 AI 寫作課籌備中。免費加入預售優先通知名單。">
+<meta property="og:description" content="四堂文案與 AI 寫作課籌備中，{% if page.presale_webhook != blank %}可免費登記預售通知。{% else %}尚未開放登記。{% endif %}">
 <meta property="og:image" content="https://runing9to5.com/assets/images/og-default.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -33,15 +35,25 @@ section{scroll-margin-top:24px}.block{padding:90px 0}.kicker{font-size:12px;lett
 <body>
 <header><div class="wrap"><a href="/" class="brand"><span class="brand-mark">K</span><span class="brand-text"><strong>K叔｜不想上班的貓</strong><small>低粉 × 高信任 × 低摩擦</small></span></a><a class="home" href="/">回到官網</a></div></header>
 <main>
-<section class="hero"><div class="wrap"><div><div class="eyebrow">2027 WRITING COURSE · EARLY ACCESS</div><h1>不是寫不出來，<br>是還沒找到<br><em>自己的寫法。</em></h1><p class="hero-copy">每天想著今天要發什麼，換了很多 Hook，甚至開始用 AI，卻還是<strong>寫得不像自己，讀者也不一定看得懂。</strong><br>我正在整理一套給有商品、服務或專業經驗者的 <strong>Threads 文案與 AI 寫作四堂正課</strong>。</p><div class="chips"><span>一題多角度</span><span>Hook × 內容 × CTA</span><span>AI 協作</span><span>PDCA 修稿</span></div><p class="hero-foot">現在先開放免費意願登記。尚未收取費用、未確定日期與售價。</p></div>
+<section class="hero"><div class="wrap"><div><div class="eyebrow">2027 WRITING COURSE · EARLY ACCESS</div><h1>不是寫不出來，<br>是還沒找到<br><em>自己的寫法。</em></h1><p class="hero-copy">每天想著今天要發什麼，換了很多 Hook，甚至開始用 AI，卻還是<strong>寫得不像自己，讀者也不一定看得懂。</strong><br>我正在整理一套給有商品、服務或專業經驗者的 <strong>Threads 文案與 AI 寫作四堂正課</strong>。</p><div class="chips"><span>一題多角度</span><span>Hook × 內容 × CTA</span><span>AI 協作</span><span>PDCA 修稿</span></div><p class="hero-foot">{% if page.presale_webhook != blank %}現在先開放免費意願登記。{% else %}目前尚未開放登記。{% endif %}尚未收取費用、未確定日期與售價。</p></div>
+{% if page.presale_webhook != blank %}
 <aside class="formcard" id="register"><div class="mini">優先通知名單 · 免費登記</div><h2>課程準備好了，<br>我會先通知你。</h2><p>留下 Email，優先收到課程內容、預售資訊，以及免費「7 天 10 篇」體驗的相關消息。</p>
-<form id="presale-form" novalidate><div class="honeypot" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+<form id="presale-form" method="post" novalidate><div class="honeypot" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
 <div class="field"><label for="name">怎麼稱呼你？ <small>選填</small></label><input id="name" name="name" maxlength="80" autocomplete="given-name" placeholder="你的名字或暱稱"></div>
 <div class="field"><label for="email">你的 Email *</label><input id="email" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="hello@example.com"></div>
 <div class="field"><label for="blocker">你最常卡在哪裡？ <small>選填</small></label><select id="blocker" name="writing_blocker"><option value="">稍後再告訴你</option><option value="topic">不知道寫什麼、寫給誰</option><option value="structure">開頭有了，正文接不起來</option><option value="ai_voice">AI 寫得不像自己</option><option value="improve">發完不知道怎麼改</option></select></div>
 <label class="agree"><input type="checkbox" id="consent" required><span>我同意收到 K叔 文案課的籌備、預售及相關免費教學通知；我了解這是免費意願登記、<strong>並非付費預購</strong>，可隨時退訂。已閱讀<a href="/privacy/" target="_blank" rel="noopener">隱私權政策</a>。</span></label>
-<button class="submit" id="submit" type="submit">加入預售優先通知名單 →</button><div id="result" class="status" role="status" aria-live="polite"></div><div class="note">不收費，不需提供付款資料。</div>
-</form></aside></div></section>
+<button class="submit" id="submit" type="submit" disabled>加入預售優先通知名單 →</button><div id="result" class="status" role="status" aria-live="polite"></div><div class="note">不收費，不需提供付款資料。</div>
+</form>
+<noscript>請開啟 JavaScript 才能登記。</noscript>
+</aside>
+{% else %}
+<aside class="formcard"><div class="mini">2027 寫作課 · 籌備中</div>
+<h2>先練習寫一篇</h2>
+<p>課程尚未開放登記。你可以先挑一個客戶常問的問題，試著用三句話寫出自己的判斷。</p>
+<a href="/writing/">開始免費寫作練習 →</a></aside>
+{% endif %}
+</div></section>
 <section class="block"><div class="wrap"><div class="kicker">WHY THIS COURSE</div><h2>你不是沒有內容，<br>而是這幾關一直卡住。</h2><p class="desc">這門課從真實寫作卡點出發，不教一堆必須死背的提示詞。</p><div class="cards">
 <article class="card"><small>01 / TOPIC</small><h3>有專業，沒題目</h3><p>明明有經驗，打開 Threads 卻不知道從哪裡開始。</p></article>
 <article class="card"><small>02 / STRUCTURE</small><h3>Hook 很強，內容很散</h3><p>開頭改了很多次，正文卻沒回答讀者的問題。</p></article>
@@ -55,21 +67,30 @@ section{scroll-margin-top:24px}.block{padding:90px 0}.kicker{font-size:12px;lett
 <article class="lesson"><small>LESSON 03</small><h3>AI 協作與個人風格</h3><p>讓 AI 做整理與草稿協作，保留你的觀點、語氣與真實素材。</p></article>
 <article class="lesson"><small>LESSON 04</small><h3>人工修稿與 PDCA</h3><p>比較修改前後，找出問題、定稿，累積下一輪寫作的判斷。</p></article>
 </div><p class="disclaimer">＊此階段不收訂金；陪跑、直播、動畫均非四堂正課的既定交付。</p></div></section>
+{% if page.presale_webhook != blank %}
 <section class="block dark"><div class="wrap"><div class="kicker">HOW IT WORKS</div><h2>不用今天就做決定。</h2><p class="desc">先登記意願，等課程內容與購買條件確定，再自己決定是否加入。</p><div class="steps"><article class="step"><b>01</b><h3>留下 Email</h3><p>加入免費的預售通知名單。</p></article><article class="step"><b>02</b><h3>收到最新進度</h3><p>免費 7 天 10 篇與四堂課資訊確認後優先通知。</p></article><article class="step"><b>03</b><h3>決定是否購買</h3><p>課程形式、價格與交付公布後再評估。</p></article></div></div></section>
+{% endif %}
 <section class="block"><div class="wrap"><div class="kicker">FAQ</div><h2>你可能想問的事。</h2><div class="faq">
+{% if page.presale_webhook != blank %}
 <details><summary>現在登記要付費嗎？</summary><p>完全不用。這是優先通知意願名單，不代表保留名額或完成預購。</p></details>
+{% endif %}
 <details><summary>四堂課什麼時候開賣？</summary><p>尚未確定；等教材、價格與授課形式確認後會再發通知。</p></details>
 <details><summary>免費 7 天 10 篇和正課有什麼不同？</summary><p>免費體驗幫你先跟著任務寫出內容；四堂正課則深入教你怎麼判斷、如何使用 AI 協作、以及怎麼獨立修改。</p></details>
-<details><summary>我已經訂閱電子報，還要填嗎？</summary><p>建議填寫。這代表你明確希望收到「2027 文案課」的預售消息，後端會依 Email 去重與加入專屬標籤，不應自動加入舊免費 PDF 序列。</p></details>
+{% if page.presale_webhook != blank %}
+<details><summary>已訂閱電子報，還需要登記嗎？</summary><p>需要。課程通知與免費 PDF 的 8 天診斷信分開登記。</p></details>
 <details><summary>不想收到後續通知怎麼辦？</summary><p>收到 Email 後可透過退訂連結取消，或寄信至 hi@runing9to5.com 聯絡。</p></details>
+{% endif %}
 </div></div></section>
+{% if page.presale_webhook != blank %}
 <section class="last"><div class="wrap"><h2>如果這正是你想學的，<br>先讓我知道。</h2><p>等四堂課準備好了，再寄完整資訊到你的信箱。</p><a href="#register">登記預售優先通知 →</a></div></section>
+{% endif %}
 </main><footer><div class="wrap"><span>© 2026 RUNING_9to5｜K叔・不想上班的貓</span><span><a href="/privacy/">隱私權政策</a>　 ·　 <a href="mailto:hi@runing9to5.com">聯絡 K叔</a></span></div></footer>
+{% if page.presale_webhook != blank %}
 <script>
 'use strict';
 // 啟用前請填寫預售名單專用 n8n webhook 公開 URL；禁止直接使用 /webhook/subscribe。
 // Kit 或 n8n 的 API key 不可放在此公開頁面。
-const PRELAUNCH_WEBHOOK_URL='';
+const PRELAUNCH_WEBHOOK_URL={{ page.presale_webhook | jsonify }};
 const form=document.getElementById('presale-form'),button=document.getElementById('submit'),result=document.getElementById('result'),pageStart=Date.now();
 const clean=(s,n)=>String(s||'').trim().slice(0,n);
 const show=(s,ok)=>{result.className='status show '+(ok?'good':'fail');result.textContent=s;};
@@ -92,5 +113,7 @@ form.addEventListener('submit',async function(e){
   if(typeof window.gtag==='function')gtag('event','presale_lead_submit',{event_category:'lead',event_label:'2027-writing'});
  }catch(err){show('目前無法確認登記是否成功，請不要快速重複送出。可以稍後再試，或寄信至 hi@runing9to5.com。',false);button.disabled=false;button.textContent='加入預售優先通知名單 →';}
 });
+button.disabled=false;
 </script>
+{% endif %}
 </body></html>

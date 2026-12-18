@@ -22,7 +22,7 @@ redirect_from:
      rel="noopener noreferrer"
      class="btn-external"
      style="display:inline-block; margin-top:1.75rem;"
-     onclick="gtag('event', 'lead', { 'event_category': 'Consultation', 'event_label': 'Consultation_Form_Hero', 'value': 1000, 'currency': 'TWD' });">
+     onclick="if (typeof window.gtag === 'function') window.gtag('event', 'consultation_cta_click', {event_label: 'Consultation_Form_Hero'});">
     填表預約
   </a>
 </section>
@@ -52,7 +52,7 @@ redirect_from:
   <p style="font-size:0.88rem; color:var(--text-sub); line-height:1.85; border-left:2px solid var(--border); padding-left:1rem; margin:0;">
     費用 <strong>NT$1,000／60 分鐘</strong>，線上進行。<br>
     我們會一起看：定位、貼文內容、主頁到成交的路徑。<br>
-    會後給你一份重點與下一步建議。<br>
+    會後給你一份重點整理與接下來 7 天的發文建議。<br>
     一次聚焦一個帳號；不代操、不保證成效。
   </p>
 </section>
@@ -97,7 +97,7 @@ redirect_from:
      rel="noopener noreferrer"
      class="btn-external"
      style="display:inline-block;"
-     onclick="gtag('event', 'lead', { 'event_category': 'Consultation', 'event_label': 'Consultation_Form_Main', 'value': 1000, 'currency': 'TWD' });">
+     onclick="if (typeof window.gtag === 'function') window.gtag('event', 'consultation_cta_click', {event_label: 'Consultation_Form_Main'});">
     填表預約
   </a>
 </section>
@@ -111,7 +111,7 @@ redirect_from:
        rel="noopener noreferrer"
        class="btn-external"
        style="font-size:0.875rem;"
-       onclick="gtag('event', 'lead', { 'event_category': 'Social_DM', 'event_label': 'Consultation_IG_Click', 'value': 0 });">
+       onclick="if (typeof window.gtag === 'function') window.gtag('event', 'social_contact_click', {event_label: 'Consultation_IG_Click'});">
       📸 IG 詢問
     </a>
     <a href="{{ site.social.threads }}"
@@ -119,7 +119,7 @@ redirect_from:
        rel="noopener noreferrer"
        class="btn-consult"
        style="font-size:0.875rem; margin-top:0;"
-       onclick="gtag('event', 'lead', { 'event_category': 'Social_DM', 'event_label': 'Consultation_Threads_Click', 'value': 0 });">
+       onclick="if (typeof window.gtag === 'function') window.gtag('event', 'social_contact_click', {event_label: 'Consultation_Threads_Click'});">
       💬 Threads 詢問
     </a>
   </div>
