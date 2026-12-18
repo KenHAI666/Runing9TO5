@@ -60,8 +60,11 @@
   <title>{{ seo_title | escape }}</title>
   <meta name="description" content="{{ seo_description | escape }}">
   <meta name="keywords" content="{{ seo_keywords | escape }}">
+  {% if page.noindex or page.redirect_to %}
+  <meta name="robots" content="noindex, follow">
+  {% else %}
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <meta name="googlebot" content="index, follow">
+  {% endif %}
   <link rel="canonical" href="{{ canonical_url }}">
 
   <meta property="og:locale" content="zh_TW">
@@ -114,7 +117,7 @@
       {
         "@type": "Person",
         "name": {{ site.author.name | jsonify }},
-        "url": {{ site.url | jsonify }},
+        "url": {{ "/about.html" | absolute_url | jsonify }},
         "image": {{ site.author.avatar | absolute_url | jsonify }},
         "jobTitle": "自媒體教練",
         "worksFor": {
@@ -146,7 +149,7 @@
         {% endif %}
         {% if is_post %},
         "mainEntityOfPage": { "@type": "WebPage", "@id": {{ canonical_url | jsonify }} },
-        "author": { "@type": "Person", "name": {{ page.author | default: site.author.name | jsonify | replace: '<', '\u003c' }}, "url": {{ site.url | jsonify }} },
+        "author": { "@type": "Person", "name": {{ page.author | default: site.author.name | jsonify | replace: '<', '\u003c' }}, "url": {{ "/about.html" | absolute_url | jsonify }} },
         "publisher": {
           "@type": "Organization",
           "name": {{ site.brand.name | jsonify }},
@@ -209,7 +212,9 @@
             }
           }
         ]
-      },
+      }
+      {% endif %}
+      {% if is_contact %},
       {
         "@type": "Service",
         "name": "K叔｜1 對 1 帳號健檢＆變現諮詢",
@@ -221,16 +226,17 @@
         },
         "offers": {
           "@type": "Offer",
-          "url": "https://forms.gle/LoXoZyVWFJPZRnDt5",
+          "url": {{ canonical_url | jsonify }},
           "priceCurrency": "TWD",
-          "price": "1000",
-          "availability": "https://schema.org/InStock"
+          "price": "1000"
         }
       }
       {% endif %}
     ]
   }
   </script>
+  {% if site.ads.enabled %}
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.ads.client }}"
        crossorigin="anonymous"></script>
+  {% endif %}
 </head>

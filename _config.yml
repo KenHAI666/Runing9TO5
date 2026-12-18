@@ -43,14 +43,16 @@ plugins:
 
 # 全站導覽列
 nav:
-  - name: "首頁"
-    link: "/"
+  - name: "Threads 經營"
+    link: "/threads/"
+  - name: "文案寫作"
+    link: "/writing/"
   - name: "文章"
-    link: "/articles"
-  - name: "找我諮詢"
-    link: "/contact"
+    link: "/articles/"
   - name: "免費資源"
     link: "/free"
+  - name: "1 對 1 諮詢"
+    link: "/contact"
 
 # SEO 專用設定
 seo:

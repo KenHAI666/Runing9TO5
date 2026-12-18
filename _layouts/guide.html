@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{% assign guide = site.data.guides | where: 'url', page.url | first %}
+<article class="card-section">
+  <a href="/articles/">所有文章</a> ／ {{ guide.title }}
+  <h1>{{ guide.question }}</h1>
+  {{ content }}
+  <h2>接著讀這三篇</h2>
+  {% for path in guide.posts %}
+    {% assign entry = site.posts | where: 'url', path | first %}
+    {% if entry %}
+      <section class="card-section-1">
+        <h3><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
+        <p>{{ entry.description | escape }}</p>
+      </section>
+    {% endif %}
+  {% endfor %}
+  {% if page.url == '/content-business/' %}
+    <a class="btn-external" href="/contact">了解 1 對 1 諮詢</a>
+  {% else %}
+    {% include primary-cta.html class="btn-external" event_label="Guide" %}
+  {% endif %}
+</article>

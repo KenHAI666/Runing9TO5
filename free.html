@@ -489,7 +489,7 @@ img { max-width: 100%; display: block; }
 <p><strong>《從零到變現：自媒體變現三大核心心法》</strong></p>
 <p>再透過一套內容診斷序列信，<br>一步一步找出：</p>
 <p><strong>你現在最值得先處理的卡點。</strong></p></div>
-<div class="form-zone" id="hero-form-zone"><div class="form-zone-title">輸入 Email，免費領取</div><form class="sys-form js-subscribe-form" data-zone="hero-form-zone"><input type="text" name="surname" placeholder="你的名字 *" required><input type="text" name="email" placeholder="輸入你的 Email *" required><button type="submit" class="sys-btn">輸入 Email，免費領取 →</button></form><p class="form-guarantee">完全免費・第一封信立即寄出・隨時可取消訂閱</p></div>
+<div class="form-zone" id="hero-form-zone"><div class="form-zone-title">輸入 Email，免費領取</div><form method="post" class="sys-form js-subscribe-form" data-zone="hero-form-zone"><input type="text" autocomplete="name" aria-label="名字" name="surname" placeholder="你的名字 *" required><input type="email" autocomplete="email" aria-label="電子信箱" name="email" placeholder="輸入你的 Email *" required><button type="submit" class="sys-btn">輸入 Email，免費領取 →</button></form><p class="form-guarantee">完全免費・第一封信立即寄出・隨時可取消訂閱</p></div>
 <div class="hero-proof"><div class="proof-item"><strong>商品先於內容</strong></div><div class="proof-item"><strong>看見 → 信任 → 成交</strong></div><div class="proof-item"><strong>找出優先卡點</strong></div></div>
 </div></section>
 <section class="pain reveal">
@@ -655,7 +655,7 @@ img { max-width: 100%; display: block; }
 <p><strong>《從零到變現：自媒體變現三大核心心法》</strong></p>
 <p>再透過歡迎信＋8 天內容診斷序列信，</p>
 <p>一步一步看懂：</p>
-<p><strong>你現在到底卡在哪裡。</strong></p></div><div class="form-zone cta-form-zone" id="cta-form-zone"><div class="form-zone-title">輸入 Email，免費開始</div><form class="sys-form js-subscribe-form" data-zone="cta-form-zone"><input type="text" name="surname" placeholder="你的名字 *" required><input type="text" name="email" placeholder="輸入你的 Email *" required><button type="submit" class="sys-btn">輸入 Email，免費開始 →</button></form><p class="form-guarantee">完全免費・第一封信立即寄出・隨時可取消訂閱</p></div></div></section>
+<p><strong>你現在到底卡在哪裡。</strong></p></div><div class="form-zone cta-form-zone" id="cta-form-zone"><div class="form-zone-title">輸入 Email，免費開始</div><form method="post" class="sys-form js-subscribe-form" data-zone="cta-form-zone"><input type="text" autocomplete="name" aria-label="名字" name="surname" placeholder="你的名字 *" required><input type="email" autocomplete="email" aria-label="電子信箱" name="email" placeholder="輸入你的 Email *" required><button type="submit" class="sys-btn">輸入 Email，免費開始 →</button></form><p class="form-guarantee">完全免費・第一封信立即寄出・隨時可取消訂閱</p></div></div></section>
 <section class="faq reveal">
 <div class="wrap">
 <span class="eyebrow">常見問題</span><h2 class="section-h2">你可能想問的</h2><div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">這份資源適合誰？<span class="icon">+</span></button><div class="faq-a"><div><p>尤其適合已經有商品、服務、專業或經驗，<br>也有在經營內容，</p>
@@ -674,7 +674,7 @@ img { max-width: 100%; display: block; }
 <p>如果你已經有商品或服務，<br>也有持續在經營內容，</p>
 <p>但自己看不出問題在哪，</p>
 <p>最後可以申請：</p>
-<p><strong>1 對 1 帳號健檢＆變現諮詢｜NT$1,000／60 分鐘</strong><br><a href="https://forms.gle/LoXoZyVWFJPZRnDt5" target="_blank" rel="noopener noreferrer">填表預約 →</a></p>
+<p><strong>1 對 1 帳號健檢＆變現諮詢｜NT$1,000／60 分鐘</strong><br><a href="/contact">了解諮詢流程 →</a></p>
 <p>不是再教你更多東西。</p>
 <p>而是一起把現況攤開來看，<br>找出：</p>
 <p><strong>現在最值得先處理的那一件事。</strong></p></div></div></div>
@@ -712,13 +712,12 @@ function toggleFaq(btn) {
 // ─── n8n Webhook 送出 ────────────────────────────────────────────────
 const WEBHOOK_URL = 'https://kenhai-n8n.hf.space/webhook/subscribe';
 
-function renderSuccess(zone) {
+function renderSuccess(zone, confirmed) {
   zone.innerHTML = [
     '<div class="form-success">',
     '  <div class="form-success-icon">🎉</div>',
-    '  <div class="form-success-title">成功！去信箱確認訂閱吧</div>',
-    '  <div class="form-success-sub">免費筆記和歡迎信正在路上 ✉️<br>記得檢查垃圾信件夾哦</div>',
-    '  <div class="form-success-badge">✓ 訂閱完成</div>',
+    '  <div class="form-success-title">' + (confirmed ? '已收到申請，請查看信箱' : '已送出，尚未確認訂閱狀態') + '</div>',
+    '  <div class="form-success-sub">如果收到訂閱確認信，請點信中的確認連結。<br>找不到信時，也可以看看垃圾信件夾。</div>',
     '</div>'
   ].join('');
 }
@@ -740,6 +739,7 @@ document.querySelectorAll('.js-subscribe-form').forEach(function (form) {
     }
 
     const btn = form.querySelector('.sys-btn');
+    if (btn.disabled) return;
     btn.disabled = true;
     btn.textContent = '送出中…';
 
@@ -754,13 +754,22 @@ document.querySelectorAll('.js-subscribe-form').forEach(function (form) {
       });
 
       if (!res.ok) throw new Error('server error');
+      const reply = await res.text();
+      let data;
+      try { data = JSON.parse(reply); } catch (_) { /* Legacy text acknowledgement */ }
+      if (data?.success === false || data?.error || data === false || /^\s*</.test(reply)) {
+        throw new Error('Rejected');
+      }
+      if (data?.success === true && typeof window.gtag === 'function') {
+        window.gtag('event', 'resource_signup_success', {form_location: form.dataset.zone});
+      }
 
       const zoneId = form.getAttribute('data-zone');
       const zone = zoneId
         ? document.getElementById(zoneId)
         : form.closest('.form-zone');
 
-      if (zone) renderSuccess(zone);
+      if (zone) renderSuccess(zone, data?.success === true);
 
     } catch (_) {
       btn.disabled = false;
