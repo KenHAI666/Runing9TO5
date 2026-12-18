@@ -58,6 +58,13 @@ redirect_from:
   </p>
 </section>
 
+<section class="card-section case-story">
+  <span class="section-kicker">諮詢經驗 · 匿名整理</span>
+  <h2>客人有來問，卻很少走到下單</h2>
+  <p>一位品牌經營者分享，聊完才發現，自己一直知道商品資訊、購買方式和私訊回覆很重要，卻從沒把這三件事放在一起仔細看過。</p>
+  <a href="/case-studies/#inquiry">看完整經驗與三則私訊練習 →</a>
+</section>
+
 <section class="card-section" id="sample">
   <span class="section-kicker">諮詢示例 · 虛構情境</span>
   <h2>剪輯師的貼文很多人收藏，為什麼沒人來問價？</h2>

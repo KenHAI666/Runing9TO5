@@ -1045,3 +1045,17 @@ footer p { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.06em; 
   .card-section.guide-page, .card-section.article-index, #sample.card-section { padding:1rem; }
   .article-index .article-card, .guide-page .card-section-1 { width:100%; padding:1rem; }
 }
+
+/* 經營案例 */
+.case-intro nav { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.25rem 0; }
+.case-intro nav a { padding:.65rem .9rem; background:#e8edf5; border-radius:var(--radius); color:var(--blue); }
+.case-intro .case-note { color:var(--text-sub); font-size:.88rem; }
+.case-story { scroll-margin-top:105px; }
+.case-story h2, .case-intro h1 { text-wrap:balance; line-height:1.45; }
+.case-try { background:#f1f5f9; border-left:3px solid var(--blue); padding:1rem 1.25rem; margin:1.4rem 0; }
+.case-try h3 { margin-top:0; font-size:1.08rem; }
+.case-story p { line-height:1.9; margin:.85rem 0; }
+@media (max-width:540px) {
+  .card-section.case-story, .card-section.case-intro { padding:1.25rem; }
+  .case-try { padding:.85rem; }
+}
