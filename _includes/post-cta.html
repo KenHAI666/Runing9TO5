@@ -12,18 +12,24 @@
     </div>
   </div>
 
-  <h3 style="color: #3B5B7A; font-size: 1.4em; margin-bottom: 12px;">看完了，下一步挑一個就好</h3>
-  <p style="color:#555; line-height:1.9; margin: 0 0 24px;">
-    想先自己看看卡在哪，就從免費的開始。<br>
-    看完還是不知道先改哪裡，再來找我一起看。
-  </p>
-
-  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
-    {% include primary-cta.html class="btn-external btn-subscribe-cta" event_label="Post_Footer_CTA" %}
-    <a href="{{ '/contact' | relative_url }}" class="btn-external btn-consult">
-      🩺 1 對 1 內容診斷與變現諮詢｜NT$1,000／60 分鐘
-    </a>
-  </div>
+  {% assign next_topic = '' %}
+  {% for guide in site.data.guides %}
+    {% if guide.posts contains page.url %}{% assign next_topic = guide.url %}{% endif %}
+  {% endfor %}
+  {% if next_topic == '/writing/' %}
+    <h3>把剛讀到的方法用在下一篇</h3>
+    <p>拿一個客戶的問題，試寫三種開頭，挑一版帶走。</p>
+    <a href="/writing/#practice" class="btn-external">試寫 Threads 貼文</a>
+  {% elsif next_topic == '/content-business/' %}
+    <h3>有人收藏，卻沒人問價？</h3>
+    <p>用剪輯師的例子，看同一項專業怎麼寫給想委託的客戶。</p>
+    <a href="/contact#sample" data-placement="business_article" class="btn-external">看 1 對 1 內容診斷範例</a>
+  {% else %}
+    <h3>下一篇貼文，想先改哪裡？</h3>
+    <p>每天用一個問題檢查自己的內容，或帶一篇貼文和我一起看。</p>
+    {% include primary-cta.html class="btn-external" event_label="Post_Footer_CTA" %}
+    <p><a href="/contact">1 對 1 內容診斷｜NT$1,000／60 分鐘</a></p>
+  {% endif %}
 
   <p style="margin: 20px 0 0; font-size: 0.9em;"><a href="{{ '/about' | relative_url }}">認識 K叔 →</a></p>
 </section>

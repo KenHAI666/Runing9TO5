@@ -1,0 +1,85 @@
+<section id="practice" class="practice" aria-labelledby="practice-title" hidden>
+  <h2 id="practice-title">拿一個客戶問題，試寫三種開頭</h2>
+  <p>填入你平常會說的話，挑一種寫法，再把草稿改成自己的語氣。免留 Email。請省略客戶姓名與個資。</p>
+  <button type="button" id="practice-example">帶入設計師示例</button>
+  <form id="practice-form" autocomplete="off">
+    <label>客戶怎麼問？<input required maxlength="75" placeholder="做一個 Logo 要多久？"></label>
+    <label>你會先確認什麼？<input required maxlength="90" placeholder="招牌廠商哪天要收到檔案？"></label>
+    <label>為什麼要問這件事？<textarea required maxlength="180" rows="3" placeholder="開幕前還要留時間打樣、改稿和安裝。從交檔日往前排，才知道設計能用幾天。"></textarea></label>
+    <label>讀者可以怎麼回應？<input required maxlength="90" placeholder="你最早要把 Logo 用在哪裡？"></label>
+    <button type="submit" class="btn-external">整理成三版草稿</button>
+  </form>
+  <div id="drafts" hidden>
+    <h3 tabindex="-1">選一版，改到你願意發出去</h3>
+    <p>每版都能分開修改。重新整理草稿或離開本頁前，記得先複製。</p>
+    <div class="draft-options" role="group" aria-label="開頭寫法">
+      <button type="button" aria-pressed="true">客戶提問</button>
+      <button type="button" aria-pressed="false">專業判斷</button>
+      <button type="button" aria-pressed="false">邀請互動</button>
+    </div>
+    <textarea rows="9" id="draft-text" aria-label="編輯貼文草稿"></textarea>
+    <button type="button" id="copy-draft">複製這一版</button>
+    <span role="status" id="copy-status"></span>
+    <p>想知道這篇能不能讓人看懂你的服務？<a href="/contact#sample" data-placement="draft">看 1 對 1 內容診斷範例</a></p>
+  </div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('practice');
+  const form = root.querySelector('form');
+  const fields = [...form.querySelectorAll('input,textarea')];
+  const panel = root.querySelector('#drafts');
+  const editor = panel.querySelector('textarea');
+  const status = panel.querySelector('[role=status]');
+  const buttons = [...panel.querySelectorAll('[aria-pressed]')];
+  const styles = ['question', 'reason', 'conversation'];
+  let versions = [], selected = 0, edited = false;
+  const track = (event, style) => {
+    if (typeof window.gtag === 'function') window.gtag('event', event, {draft_style: style});
+  };
+  function select(i) {
+    selected = i;
+    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    editor.value = versions[i];
+    status.textContent = '';
+  }
+  buttons.forEach((b, i) => b.addEventListener('click', () => select(i)));
+  editor.addEventListener('input', () => {
+    versions[selected] = editor.value;
+    edited = true;
+    status.textContent = '';
+  });
+  root.querySelector('#practice-example').onclick = () => {
+    if (fields.some(f => f.value) && !confirm('要用示例取代上面的四個回答嗎？')) return;
+    fields.forEach(f => { f.value = f.placeholder; f.setCustomValidity(''); });
+    fields[0].focus();
+  };
+  fields.forEach(f => f.oninput = () => f.setCustomValidity(''));
+  form.onsubmit = e => {
+    e.preventDefault();
+    const empty = fields.find(f => !f.value.trim());
+    if (empty) { empty.setCustomValidity('請填入一句話'); empty.reportValidity(); return; }
+    if (edited && !confirm('重新產生會取代你編輯過的草稿，確定繼續？')) return;
+    const [question, check, reason, reply] = fields.map(f => f.value.trim());
+    versions = [
+      '「' + question + '」\n\n我通常會先問一句：\n「' + check + '」\n\n' + reason + '\n\n' + reply,
+      reason + '\n\n所以，當有人問我「' + question + '」\n我會先確認一件事：\n\n' + check + '\n\n' + reply,
+      reply + '\n\n我想聽聽你的答案。\n\n遇到「' + question + '」這個問題，我的第一個反應是：\n' + check + '\n\n原因很簡單。\n' + reason
+    ];
+    edited = false;
+    select(0);
+    panel.hidden = false;
+    panel.querySelector('h3').focus();
+    track('writing_draft_created', 'all');
+  };
+  root.querySelector('#copy-draft').onclick = async () => {
+    if (!editor.value.trim()) { status.textContent = '請先填入內容'; return; }
+    const style = styles[selected];
+    try { await navigator.clipboard.writeText(editor.value); }
+    catch { editor.focus(); editor.select(); status.textContent = '已選取文字，請手動複製。'; return; }
+    status.textContent = '已複製';
+    track('writing_draft_copied', style);
+  };
+  root.hidden = false;
+})();
+</script>

@@ -2,10 +2,13 @@
 layout: default
 ---
 {% assign guide = site.data.guides | where: 'url', page.url | first %}
-<article class="card-section">
+<article class="card-section guide-page">
   <a href="/articles/">所有文章</a> ／ {{ guide.title }}
   <h1>{{ guide.question }}</h1>
   {{ content }}
+  {% if page.url == '/writing/' %}
+    {% include writing-practice.html %}
+  {% endif %}
   <h2>接著讀這三篇</h2>
   {% for path in guide.posts %}
     {% assign entry = site.posts | where: 'url', path | first %}
