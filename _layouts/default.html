@@ -94,11 +94,22 @@
 
     <script>
       document.addEventListener("click", function (event) {
-        const link = event.target.closest('a[href="/free"]');
-        if (link && typeof window.gtag === "function") {
-          window.gtag("event", "resource_cta_click", {
-            event_label: link.dataset.resourceSource || (link.closest("header") ? "Navigation" : "Content")
-          });
+        const link = event.target.closest('a[href]');
+        if (!link || typeof window.gtag !== 'function') return;
+        const dest = link.getAttribute('href');
+        const placement = link.dataset.placement || link.dataset.resourceSource ||
+          (link.closest('header') ? 'navigation' : link.closest('.post-end-cta') ? 'post_footer' : 'content');
+        if (dest === '/free') {
+          window.gtag('event', 'resource_cta_click', {event_label: placement});
+        } else if (dest === '/contact' || dest === '/contact#sample') {
+          window.gtag('event', 'consultation_page_click', {event_label: placement});
+        }
+      });
+
+      const sample = document.getElementById('week-plan');
+      if (sample) sample.addEventListener('toggle', function () {
+        if (sample.open && typeof window.gtag === 'function') {
+          window.gtag('event', 'consultation_sample_open');
         }
       });
 

@@ -13,7 +13,7 @@ description: "給已有商品、服務或專業的個人品牌。從客戶常問
       <p class="hero-body">我是 K叔。1 對 1 諮詢時，我會和你一起看貼文、個人簡介和服務頁，找出讀者在哪一步停下來。</p>
       <p class="diagnosis-price">線上諮詢 · 60 分鐘 · NT$1,000</p>
       <div class="btn-group hero-actions">
-        <a href="/contact" class="btn-external">預約 1 對 1 內容診斷</a>
+        <a href="/contact" data-placement="home_hero" class="btn-external">預約 1 對 1 內容診斷</a>
         <a href="/free" data-resource-source="Homepage_Hero_CTA">免費領取 PDF＋8 天序列信</a>
       </div>
     </div>
@@ -28,7 +28,8 @@ description: "給已有商品、服務或專業的個人品牌。從客戶常問
   <span class="section-kicker">K叔的經營方法</span>
   <h2>從看見一篇文，到願意開口問</h2>
   <p>拿接案設計師來說，客戶可能因為「第一次做招牌要準備什麼」看見你。你持續回答開店前的問題，他就容易記住你。再讓他看到你怎麼判斷材質、預算與工期，他才有理由信任你的專業。</p>
-  <p>接著，讓他在主頁找到服務範圍和詢價方式。你可以先檢查自己的帳號，看看這幾步有沒有接起來。</p>
+  <p>如果作品下方只寫「歡迎私訊」，店主可能不知道怎麼開口。試著改成「想估招牌費用，請傳店面正面照、大約寬度和預計開幕日」。接下來一週，記下有幾位店主提供了估價需要的資料。</p>
+  <p><a href="/writing/#practice">用一個客戶問題試寫三版貼文</a>　<a href="/contact#sample" data-placement="home_example">看 7 天發文建議範例</a></p>
   {% for guide in site.data.guides %}
     {% assign featured_url = guide.posts | first %}
     {% assign featured = site.posts | where: 'url', featured_url | first %}

@@ -1021,3 +1021,27 @@ footer p { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.06em; 
   .fixed-nav { padding: 0 20px; gap: 12px; }
   .fixed-nav .nav-links { gap: 16px; }
 }
+
+/* 寫作練習、文章搜尋與諮詢範例 */
+.practice, #sample, #drafts h3 { scroll-margin-top: 104px; }
+.practice, .article-search { padding: clamp(1rem,3vw,2rem); border-radius: var(--radius-lg); background: #f0f4fa; margin: 2rem 0; }
+.practice label, .article-search label { display:block; font-weight:600; margin-top:1rem; }
+.practice input, .practice textarea, .article-search input {
+  display:block; width:100%; min-width:0; padding:.75rem; margin:.4rem 0;
+  font:inherit; font-size:1rem; font-weight:400; color:var(--text); background:white;
+  border:1px solid #8294ae; border-radius:var(--radius);
+}
+.practice button:not(.btn-external), .article-search button {
+  border:1px solid var(--blue); background:white; border-radius:var(--radius);
+  color:var(--blue); font:inherit; font-size:.95rem; min-height:44px; padding:.5rem .85rem; cursor:pointer;
+}
+.practice .draft-options { display:flex; flex-wrap:wrap; gap:.5rem; }
+.practice .draft-options button[aria-pressed="true"] { background:var(--blue); color:white; }
+.practice textarea { resize:vertical; }
+#drafts { margin-top:2rem; }
+#sample li { margin:.6rem 0; }
+#sample summary { cursor:pointer; color:var(--blue); font-weight:700; padding:1rem 0; }
+@media (max-width:540px) {
+  .card-section.guide-page, .card-section.article-index, #sample.card-section { padding:1rem; }
+  .article-index .article-card, .guide-page .card-section-1 { width:100%; padding:1rem; }
+}
