@@ -1,263 +1,53 @@
 ---
 layout: default
-title: "K叔｜低粉 × 高信任 × 低摩擦 Threads 經營"
-description: "不用先衝粉絲。K叔幫有商品、服務或專業的個人品牌，先讓對的人知道你能幫什麼，再用低摩擦的 Threads 經營，把內容接到信任和詢問。"
-keywords: "低粉變現, Threads 經營, 個人品牌, 有商品怎麼做自媒體, 低摩擦經營, K叔"
+title: "K叔｜Threads 經營、文案寫作與內容變現"
+description: "給已有商品、服務或專業的個人品牌。從客戶常問的問題開始寫 Threads，讓讀者看懂你的服務。預約 1 對 1 內容診斷，或免費領取 PDF 與 8 天內容經營序列信。"
 ---
 
-
-<!-- 🔹 Hero -->
 <section class="card-section section-hero" id="hero">
-  <div class="hero-copy">
-    <span class="hero-eyebrow">低粉 × 高信任 × 低摩擦 Threads 經營</span>
-
-    <h1>不用先衝粉絲。先讓對的人知道，你能幫什麼。</h1>
-
-    <p class="hero-lead">
-      常聽到人說，做自媒體要先衝粉絲。<br>
-      我覺得，要先有商品。服務、專業也算。
-    </p>
-
-    <p class="hero-body">
-      商品先於內容，內容養信任，<br>
-      信任才會變成詢問。<br>
-      我是 <strong>K叔</strong>，還在上班。<br>
-      我幫你把這條路接起來。
-    </p>
-
-    <div class="btn-group hero-actions">
-      {% include primary-cta.html class="btn-external" event_label="Homepage_Hero_CTA" %}
-      <a href="/contact" class="btn-subscribe-cta">預約 1 對 1 帳號健檢｜NT$1,000／60 分鐘</a>
+  <div class="hero-shell">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">K叔｜低粉 × 高信任 × 低摩擦</span>
+      <h1><span>用 Threads 建立信任</span><span>讓客戶主動詢問</span></h1>
+      <p class="hero-lead">已經有商品或服務，發了很多文，卻很少有人問「怎麼跟你合作」？</p>
+      <p class="hero-body">我是 K叔。1 對 1 諮詢時，我會和你一起看貼文、個人簡介和服務頁，找出讀者在哪一步停下來。</p>
+      <p class="diagnosis-price">線上諮詢 · 60 分鐘 · NT$1,000</p>
+      <div class="btn-group hero-actions">
+        <a href="/contact" data-placement="home_hero" class="btn-external">預約 1 對 1 內容診斷</a>
+        <a href="/free" data-resource-source="Homepage_Hero_CTA">免費領取 PDF＋8 天序列信</a>
+      </div>
     </div>
+    <aside class="hero-panel" id="fit">
+      <h2 class="hero-panel-label">你現在卡在哪裡？</h2>
+      {% include guides.html %}
+    </aside>
   </div>
 </section>
 
-<!-- 🔹 Fit -->
-<section class="card-section section-fit" id="fit">
-  <div class="section-header">
-    <span class="section-kicker">適合對象</span>
-
-    <h2>比較適合這樣的你</h2>
-
-    <p>
-      已經有東西可以賣，<br>
-      但不想把生活全部拿去換曝光。
-    </p>
-  </div>
-
-  <div class="hero-fit-list">
-    <div class="hero-fit-item">
-      已經有商品或服務，但不知道內容該怎麼切入的人
-    </div>
-
-    <div class="hero-fit-item">
-      有專業能力，卻還沒有穩定詢問與成交入口的人
-    </div>
-
-    <div class="hero-fit-item">
-      想用 Threads 建立信任、承接諮詢與服務的人
-    </div>
-
-    <div class="hero-fit-item">
-      想用內容累積價值，而不是一直追流量的人
-    </div>
-  </div>
-
-  <div class="section-fit-cta">
-    {% include primary-cta.html class="hero-panel-link" event_label="Homepage_Fit_CTA" %}
-  </div>
-</section>
-
-<!-- 🔹 Proof -->
-<section class="card-section section-proof" id="proof">
-  <div class="hero-proof-strip">
-    <div class="hero-proof-item">
-      <strong>100+</strong>
-      <span>讀者與學員加入實作</span>
-    </div>
-
-    <div class="hero-proof-item">
-      <strong>2,000+</strong>
-      <span>自己在 Threads 發的貼文</span>
-    </div>
-
-    <div class="hero-proof-item">
-      <strong>3-2-1</strong>
-      <span>內容比例框架</span>
-    </div>
-  </div>
-</section>
-
-<!-- 痛點區 -->
-<section id="pain-points" class="card-section section-pain-points">
-  <span class="section-kicker">常見卡點</span>
-  <h2 class="pain-points-title">你不是不努力，是內容沒有通往下一步</h2>
-  <p class="pain-points-desc">
-    流量可以讓人看到你，信任才會讓人留下來。<br>
-    我以前也這樣。
-  </p>
-
-  <div class="pain-points-grid">
-    <div class="pain-point-card"><p>💬 有人按讚，沒人私訊</p></div>
-    <div class="pain-point-card"><p>🤔 主頁看不出你在賣什麼</p></div>
-    <div class="pain-point-card"><p>😅 一提到商品，就覺得自己在硬賣</p></div>
-    <div class="pain-point-card"><p>🌀 方法學很多，不知道先改哪裡</p></div>
-  </div>
-
-  <div class="btn-group">
-    {% include primary-cta.html class="btn-external" event_label="Homepage_Pain_CTA" %}
-  </div>
-  <small class="social-proof">已有 100+ 讀者與學員加入</small>
-</section>
-
-<!-- 怎麼開始 -->
-<section class="card-section section-steps" id="steps">
-  <span class="section-kicker">怎麼開始</span>
-  <h2>兩個步驟，一步一步來</h2>
-  <div class="pain-points-grid">
-    <div class="pain-point-card"><p><strong>1. 免費 PDF＋歡迎信＋8 天內容診斷</strong><br>每天看一個問題，先自己找卡點。<br><a href="/free">免費領取 →</a></p></div>
-    <div class="pain-point-card"><p><strong>2. 1 對 1 帳號健檢＆變現諮詢</strong><br>NT$1,000／60 分鐘。一起看定位、貼文、主頁到成交路徑。<br><a href="https://forms.gle/LoXoZyVWFJPZRnDt5" target="_blank" rel="noopener noreferrer">填表預約 →</a></p></div>
-  </div>
-</section>
-
-<!-- 最新文章區 -->
-<section class="card-section section-posts">
-  <span class="section-kicker">最新文章</span>
-  <h2>從內容策略、變現邏輯到實戰拆解，先從這幾篇開始</h2>
-  {% for post in site.posts limit:3 %}
-   <article>
-    <div class="card-section-1">
-      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-      <p class="post-date">{{ post.date | date: "%Y-%m-%d" }}</p>
-      <p class="post-excerpt">{{ post.excerpt | strip_html | truncate:100 }}</p>
-      <a href="{{ post.url | relative_url }}" class="read-more">閱讀更多 →</a>
-    </div>
-  </article>
+<section class="card-section section-posts slide-in" id="steps">
+  <span class="section-kicker">K叔的經營方法</span>
+  <h2>從看見一篇文，到願意開口問</h2>
+  <p>拿接案設計師來說，客戶可能因為「第一次做招牌要準備什麼」看見你。你持續回答開店前的問題，他就容易記住你。再讓他看到你怎麼判斷材質、預算與工期，他才有理由信任你的專業。</p>
+  <p>如果作品下方只寫「歡迎私訊」，店主可能不知道怎麼開口。試著改成「想估招牌費用，請傳店面正面照、大約寬度和預計開幕日」。接下來一週，記下有幾位店主提供了估價需要的資料。</p>
+  <p><a href="/writing/#practice">用一個客戶問題試寫三版貼文</a>　<a href="/contact#sample" data-placement="home_example">看 7 天發文建議範例</a></p>
+  {% for guide in site.data.guides %}
+    {% assign featured_url = guide.posts | first %}
+    {% assign featured = site.posts | where: 'url', featured_url | first %}
+    {% if featured %}
+      <p><strong>{{ guide.title }}</strong>　<a href="{{ featured.url | relative_url }}">{{ featured.title | escape }}</a></p>
+    {% endif %}
   {% endfor %}
+  <a href="/articles/">看所有文章 →</a>
 </section>
 
-<!-- 用戶回饋區 -->
-<section class="card-section section-testimonials slide-in">
-  <span class="section-kicker slide-in">用戶回饋</span>
-  <h2 class="slide-in">不是把你變成另一個人，而是幫你把自己的節奏跑順</h2>
-  <p class="slide-in">讀者與學員的真實心得：</p>
-
-  <div class="card-section-1">
-    <blockquote>「特別適合內向創作者 & 邊上班邊想經營內容的人讓你慢慢培養產出節奏、寫得順、跑得穩
-打造出專屬自己的個人品牌~💪」
-      <p>小花生，自媒體小編</p>
-    </blockquote>
-  </div>
-
-  <div class="card-section-1">
-    <blockquote>「K叔電子報超讚！，讓我開始懂得怎麼規劃內容，感覺不再那麼迷茫。」
-      <p>月行，Threads創作者</p>
-    </blockquote>
-  </div>
-
-  <div class="card-section-1">
-    <blockquote>「這個人沒有太多花俏的行銷總讓我感覺像是在跟隔壁同事聊天一樣可以一起厭世、一起碎唸生活。」
-      <p>TING J.，叛逆工程師，自媒體新手</p>
-    </blockquote>
-  </div>
+<section class="card-section section-about" id="free-resource">
+  <h2>想一起看你的帳號？</h2>
+  <p>我一邊上班，一邊經營 Threads。做諮詢時，我會從你想賣的服務往回看，找出貼文、主頁和預約流程裡最值得先改的一處。</p>
+  <p><a href="/about">認識 K叔</a>　<a href="/contact">1 對 1 內容診斷｜NT$1,000／60 分鐘</a></p>
+  <p><a href="/case-studies/">看經營案例｜有詢問卻少人下單，該先看哪一步？ →</a></p>
+  <p>2027 寫作課還在籌備中。想先練習，可以從<a href="/writing/">客戶提問改寫練習</a>開始。</p>
 </section>
 
-<!-- 社會證明截圖 -->
-<section class="card-section section-testimonials">
-  <span class="section-kicker">社會證明</span>
-  <h2>挑幾張最有代表性的回饋，讓人一眼看到實際效果</h2>
-
-  <div class="proof-gallery">
-    <div class="proof-grid">
-      <figure class="proof-shot">
-        <div class="proof-shot-top">
-          <span class="proof-shot-tag">粉絲成長</span>
-        </div>
-        <div class="proof-shot-frame">
-          <img src="/assets/images/testimonials/IMG_9410.jpeg" alt="學員回饋：自媒體問題找這位，然後粉絲漲了。">
-        </div>
-      </figure>
-
-      <figure class="proof-shot">
-        <div class="proof-shot-top">
-          <span class="proof-shot-tag">高流量案例</span>
-        </div>
-        <div class="proof-shot-frame">
-          <img src="/assets/images/testimonials/IMG_9416.JPG" alt="學員回饋：上升 80.9 萬次流量，並把流量引到 K叔。">
-        </div>
-      </figure>
-
-      <figure class="proof-shot">
-        <div class="proof-shot-top">
-          <span class="proof-shot-tag">觀點驗證</span>
-        </div>
-        <div class="proof-shot-frame">
-          <img src="/assets/images/testimonials/IMG_9417.jpeg" alt="學員回饋：粉絲少的帳號反而真正有收入。">
-        </div>
-      </figure>
-
-      <figure class="proof-shot">
-        <div class="proof-shot-top">
-          <span class="proof-shot-tag">變現結果</span>
-        </div>
-        <div class="proof-shot-frame">
-          <img src="/assets/images/testimonials/IMG_9817.jpeg" alt="學員回饋：一個月漲粉 300 人，並成功變現。">
-        </div>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- 免費資源 -->
-<section class="card-section section-subscribe" id="free-resource">
-  <span class="section-kicker">免費資源</span>
-  <h2>免費領取《自媒體變現三大核心心法》</h2>
-  <p>一次看懂「看見 → 信任 → 成交」三階段，找出你的內容卡在哪一關。</p>
-  <p>
-    這份免費資源適合已經有 <strong>商品</strong>、<strong>服務</strong>、
-    <strong>專業能力</strong>，想透過內容建立信任與成交承接的個人品牌。
-  </p>
-  <p>
-    領取後，你會加入一套內容變現序列信，從人設、定位、信任與內容節奏，
-    一路帶你找出目前最需要改善的內容卡點。
-  </p>
-  {% include primary-cta.html class="btn-external" event_label="Homepage_Resource_CTA" %}
-</section>
-
-<!-- 關於我區 -->
-<section class="card-section section-about">
-  <h2>關於 K叔｜不想上班的貓</h2>
-  <img src="/assets/images/in-1.PNG" alt="K叔｜不想上班的貓 大頭照" class="about-img">
-
-  <p>嗨，我是 <strong>K叔</strong>，還在上班。<br>Threads 發了很多篇，也踩了很多坑。</p>
-  <p>現在專心幫有商品、服務或專業的人，把 Threads 內容接到信任和詢問。</p>
-  <p>我不教爆紅，也不保證你會賺多少。<br>我只幫你看清楚：內容到詢問，斷在哪裡。</p>
-
-  <ul>
-    <li>💡 <strong>定位與內容主線：</strong> 讓對的人快速理解你能提供什麼價值。</li>
-    <li>✍️ <strong>信任內容設計：</strong> 把專業轉成讀者看得懂、願意相信的內容。</li>
-    <li>🧑‍💻 <strong>成交承接診斷：</strong> 找出定位、內容、商品或入口最需要調整的地方。</li>
-  </ul>
-
-  <p>我的文字不是為了爆紅，而是幫你讓專業被對的人看見、理解與信任。</p>
-
-  <h3>關於這裡</h3>
-  <p><strong>定位 × 內容 × 信任 × 成交承接</strong></p>
-
-  <p>這裡是 <strong>K叔的數位筆記本</strong>，專門整理個人品牌定位、內容策略、信任建立與成交承接的實戰筆記。</p>
-  <p>如果你已經有商品、服務或專業能力，這裡會幫你把零散內容整理成一套可以持續運作的系統。</p>
-
-  <ul>
-    <li>🎯 個人品牌定位與受眾釐清</li>
-    <li>✍️ 內容主線與低消耗寫作方法</li>
-    <li>🤝 信任建立與互動關係</li>
-    <li>🌱 商品與成交入口的內容承接</li>
-  </ul>
-
-  <p><strong>上班族是我的生活背景，不是我限定服務的對象；我的工作，是幫你的專業被對的人看見。</strong></p>
-</section>
-
-<!-- FAQ 區 -->
 <section class="card-section animate-section" id="faq">
   <h2>🌿 關於內容變現系統的 6 個常見問題（FAQ）</h2>
   <p>給已經有商品、服務或專業，但不想被流量綁架的你。由 <strong>K叔｜不想上班的貓</strong> 整理實戰觀察。</p>
@@ -292,7 +82,7 @@ keywords: "低粉變現, Threads 經營, 個人品牌, 有商品怎麼做自媒�
     <p><strong>A：</strong> 先不要把專業包成一大包知識，而是拆成具體問題與具體結果。好的方案不是展示你懂多少，而是讓對方相信你能陪他從卡住的 A 點走到想要的 B 點。</p>
   </details>
 
-  <a href="/free" class="btn-external">👉 免費領取 PDF＋8 天內容診斷</a>
+  {% include primary-cta.html class="btn-external" event_label="Homepage_FAQ" %}
 </section>
 
 <!-- 聯絡我 -->
@@ -306,9 +96,11 @@ keywords: "低粉變現, Threads 經營, 個人品牌, 有商品怎麼做自媒�
 </section>
 
 <!-- JS 放在這裡 -->
+<noscript><style>.slide-in {opacity:1;transform:none}</style></noscript>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
   const elements = document.querySelectorAll(".slide-in");
+  if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) { elements.forEach(el => el.classList.add("show")); return; }
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
