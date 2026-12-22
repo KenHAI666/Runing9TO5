@@ -86,9 +86,9 @@ section{scroll-margin-top:24px}.block{padding:90px 0}.kicker{font-size:12px;lett
 </div></footer>
 <script>
 'use strict';
-// 需先驗收品牌 Google Sheet 再填寫五封信版專用收單 URL；不要使用舊訂閱 webhook。
+// 五封信版專用收單 URL；只收名單，不觸發舊訂閱或寄信流程。
 // n8n、Resend 或 Google 的 API key／憑證不可放在此公開頁面。
-const PRELAUNCH_WEBHOOK_URL='';
+const PRELAUNCH_WEBHOOK_URL='https://kenhai-n8n.hf.space/webhook/writing-2027-free-trial-v3';
 /* 本機限定：測試用網址由審稿人傳入，只允許 n8n 的一次性 webhook-test，不能開啟官網報名。 */
 function localTestWebhook(){
  if(location.origin!=='http://127.0.0.1:8787')return '';
