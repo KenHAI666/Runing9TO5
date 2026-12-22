@@ -53,6 +53,8 @@ nav:
     link: "/free"
   - name: "1 對 1 內容診斷"
     link: "/contact"
+  - name: "寫作課"
+    link: "/writing-2027/"
 
 # SEO 專用設定
 seo:
