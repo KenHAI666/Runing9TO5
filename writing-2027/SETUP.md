@@ -1,56 +1,18 @@
-# 2027 文案課預售名單網站｜部署與收件設定
+# 2027 Threads 寫作課｜免費試上登記
+預定入口：https://runing9to5.com/writing-2027/
 
-## 網址與狀態
-- 本檔位於 `writing-2027/index.html`，GitHub Pages 合併部署後預定為 `https://runing9to5.com/writing-2027/`。
-- **目前只有前端網站已完成；名單接收端尚未設定，不能把這個網址當成已啟用的登記頁公開。**
-- 前端在接收端未設定時會明確顯示「沒有儲存資料」，不會顯示假的提交成功。
-- 這是「預售優先通知／興趣登記」，並非開放購買、收取訂金或承諾開課時程。
+## 本次上線範圍
+只收名單。品牌私有 Google Sheet 需先經驗收；序列寄送、付款與教室不在本次啟用。此頁與 /free 的正式訂閱流程分開，不可接舊的 /webhook/subscribe。試上開放後規劃五封：前三封分別練人設文、知識文、服務文，第四封修改，第五封指向課程說明頁，不直接帶到付款。
 
-## 必做：為課程另建名單接收端
-現有官網 `free.html` 使用 `https://kenhai-n8n.hf.space/webhook/subscribe`，那是舊免費資源收件流程，**不可直接用在這個預售頁**。
+## 收單契約
+- 採獨立 n8n POST webhook，接受當前版同意 2026-12-21-writing-trial-5-v1；原 Google 名單及授權只在後端配置，不放在 GitHub。
+- 伺服器驗證姓名或暱稱、Email 格式與長度、寫作卡點（選填）與明確同意；限制請求大小並防止濫用。只存必要欄位，日期與同意時間取伺服器時間，姓名以純文字寫入。收單狀態須與舊序列隔離，不觸發寄信。
+- 正式收單只在新增一列成功，或正確確認已有相同 Email 時，回傳 `{"success":true,"result":"created"}` / `{"success":true,"result":"duplicate"}`。重送不新增、不覆寫、不重啟寄送。回應不帶 Email 或其他個資。
+- CORS 以官網 https://runing9to5.com 驗證，不能取代伺服器端校驗。無效請求或寫入失敗不可顯示報名成功。
+- 本機預覽是獨立舊版 test-only 契約，只允許假信箱與隔離表，不代表正式五封信收單已驗證。
 
-建議建立 n8n 新 workflow：
-1. Webhook Trigger：POST，專用 path 例如 `writing-2027-prelaunch`。
-2. 校驗 `email`、`consent===true`、`interested_in==='2027_copywriting_course'`，限制輸入長度／頻率，去重；公開來源只允許 `https://runing9to5.com`（含 CORS 預檢）。
-3. 用 n8n 伺服器端的 Kit 憑證建立或更新訂閱者，套專用標籤 `writing2027-prelaunch-interest`。既有電子報讀者只新增課程意願標籤，不進舊免費資源序列。
-4. 只有在 Kit 接受新訂閱／標籤寫入成功後，Respond to Webhook 才回 HTTP 200 JSON `{"success":true}`；否則回錯誤或 `{"success":false}`。如果需要雙重訂閱確認，要另外確認 Kit 實際訂閱狀態。
-5. 將公開 Webhook URL 填入本頁底部 `const PRELAUNCH_WEBHOOK_URL='';`。不可把 Kit API 密鑰或 n8n API 密鑰放進網頁。
-6. 確認個資使用目的已寫進 `/privacy/`，並安排退訂與刪除資料的處理方式。
-
-## 資料格式
-表單會 POST JSON：
-```json
-{
-  "email": "reader@example.com",
-  "name": "暱稱",
-  "writing_blocker": "topic",
-  "lead_source": "writing_2027_presale_page",
-  "interested_in": "2027_copywriting_course",
-  "consent": true,
-  "consent_text_version": "2026-11-21-v1",
-  "submitted_at": "2026-11-21T09:00:00Z",
-  "landing_page": "https://runing9to5.com/writing-2027/",
-  "utm": {
-    "utm_source": "newsletter",
-    "utm_medium": "email",
-    "utm_campaign": "2027_writing_presale"
-  }
-}
-```
-`writing_blocker` 選項：`topic`、`structure`、`ai_voice`、`improve` 或空字串。
-
-## 上線前驗收
-- [ ] 完成專屬 n8n workflow 和 Kit 標籤／確認信
-- [ ] 在前端設定正式 Webhook URL，CORS 正常
-- [ ] 測試新 Email 寄入後可在 Kit 找到帶有預售標籤的聯絡人
-- [ ] 測試既有訂閱者加入標籤後不會被重複送舊序列信
-- [ ] 測試重複提交／無效 Email／取消勾選／後端回應錯誤
-- [ ] 由完成 Kit 確認的人數計算有效名單；GA4 的 `presale_lead_submit` 只在後端明確確認成功後觸發
-- [ ] 確認隱私政策與 Email 退訂流程
-- [ ] 確認 GitHub Pages 實際網址可開啟、手機畫面正常
-- [ ] 核對後再將 `robots` 從 `noindex,nofollow` 改成 `index,follow`（如需搜尋收錄）
-
-## 電子報正式連結（僅部署且測試通過後使用）
-`https://runing9to5.com/writing-2027/?utm_source=newsletter&utm_medium=email&utm_campaign=2027_writing_presale`
-
-這個專案只建立「預售有興趣的名單」，不代替 Claude 要編寫的課程、四堂正課收費、免費 7 天 10 篇自動寄送。
+## 上架順序
+1. 保留 `PRELAUNCH_WEBHOOK_URL=''`，用品牌授權接隔離測試表。
+2. 用假名與 `writing-e2e-*@example.com` 測新報名、重複及並發、不勾同意或無效 Email 拒絕寫入、後端失敗。驗證沒有寄信。
+3. 核對正式目標是品牌私有名單，將僅收單的正式 webhook 接到頁面；核對隱私權政策，再部署。
+4. 用官網桌面及手機入口確認可實際送出、寫入及查重，排除測試資料後回報。先不啟用寄信或付款。
