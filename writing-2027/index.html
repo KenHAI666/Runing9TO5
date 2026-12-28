@@ -144,7 +144,7 @@ if(TEST_WEBHOOK_URL){
  button.textContent='送出測試資料';
  fields.disabled=false;
 }
-if(PRELAUNCH_WEBHOOK_URL){
+if(false && PRELAUNCH_WEBHOOK_URL){
  document.getElementById('preview-notice').hidden=true;
  document.getElementById('hero-preview').hidden=true;
  for(const cta of document.querySelectorAll('[data-trial-cta]'))cta.textContent=activeButtonLabel;
